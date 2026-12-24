@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bgjn8ol0eww15" path="res://icon.svg" id="2_g0iu2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kjrve"]
+size = Vector2(20, 20.078743)
 
 [node name="Node2D" type="Node2D" unique_id=914591536]
 
@@ -16,11 +17,14 @@ position = Vector2(570, 320)
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=996494861]
 position = Vector2(592, 618)
 scale = Vector2(11.165, 1)
+collision_layer = 3
+collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=150418437]
 texture = ExtResource("2_g0iu2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=363791599]
+position = Vector2(0, -0.25)
 scale = Vector2(6.35, 6.35)
 shape = SubResource("RectangleShape2D_kjrve")
 
@@ -28,6 +32,8 @@ shape = SubResource("RectangleShape2D_kjrve")
 position = Vector2(57.000004, 322)
 rotation = 1.5747571
 scale = Vector2(11.165, 1)
+collision_layer = 3
+collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1294560912]
 texture = ExtResource("2_g0iu2")
@@ -40,6 +46,8 @@ shape = SubResource("RectangleShape2D_kjrve")
 position = Vector2(609, 445)
 rotation = -0.021846801
 scale = Vector2(1.3011311, 1.6407707)
+collision_layer = 3
+collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3" unique_id=583892279]
 texture = ExtResource("2_g0iu2")
@@ -49,9 +57,11 @@ scale = Vector2(6.3499994, 6.35)
 shape = SubResource("RectangleShape2D_kjrve")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=713777154]
-position = Vector2(897, 119.99997)
+position = Vector2(903, 27.999994)
 rotation = -0.021846801
 scale = Vector2(1.3011311, 1.6407707)
+collision_layer = 3
+collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D4" unique_id=1951978829]
 texture = ExtResource("2_g0iu2")

@@ -4,8 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://cisqa7u11n50p" path="res://player/Frog-Sheet.png" id="2_rkbax"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rkbax"]
+size = Vector2(20.367893, 18.695652)
 
 [node name="Player" type="CharacterBody2D" unique_id=1414156461 node_paths=PackedStringArray("eyes", "body", "legs", "mouth", "arm")]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_rkbax")
 eyes = NodePath("Sprite/Eyes")
 body = NodePath("Sprite/Body")
@@ -14,7 +17,7 @@ mouth = NodePath("Sprite/Mouth")
 arm = NodePath("Sprite/Arm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1139920601]
-visible = false
+position = Vector2(-0.55000037, -1.9500003)
 scale = Vector2(2.99, 2.99)
 shape = SubResource("RectangleShape2D_rkbax")
 
@@ -58,6 +61,3 @@ texture = ExtResource("2_rkbax")
 hframes = 3
 vframes = 5
 frame = 12
-
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1728556757]
-target_position = Vector2(200, 0)
