@@ -10,8 +10,11 @@
 [node name="CharacterBody2D" parent="." unique_id=161937071 instance=ExtResource("1_2ywwt")]
 position = Vector2(636, 280)
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=52753307]
+position = Vector2(570, 320)
+
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=996494861]
-position = Vector2(347, 605)
+position = Vector2(592, 618)
 scale = Vector2(11.165, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=150418437]
@@ -22,7 +25,8 @@ scale = Vector2(6.35, 6.35)
 shape = SubResource("RectangleShape2D_kjrve")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=545642206]
-position = Vector2(1259, 428)
+position = Vector2(-44, 336.00003)
+rotation = 1.5747571
 scale = Vector2(11.165, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1294560912]
