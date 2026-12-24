@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d37kp1jo42b0a"
-path="res://.godot/imported/Tongue.png-33d16e04715b7a8e30bf6f7d916278bb.ctex"
+uid="uid://c1i7rsh5ipckv"
+path="res://.godot/imported/Claw.png-452b5f68a950b0a340548ddcdb69c32c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://player/Tongue.png"
-dest_files=["res://.godot/imported/Tongue.png-33d16e04715b7a8e30bf6f7d916278bb.ctex"]
+source_file="res://player/Claw.png"
+dest_files=["res://.godot/imported/Claw.png-452b5f68a950b0a340548ddcdb69c32c.ctex"]
 
 [params]
 
