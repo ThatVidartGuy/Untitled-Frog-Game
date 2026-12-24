@@ -8,7 +8,7 @@
 [node name="Node2D" type="Node2D" unique_id=914591536]
 
 [node name="CharacterBody2D" parent="." unique_id=161937071 instance=ExtResource("1_2ywwt")]
-position = Vector2(277, 204)
+position = Vector2(636, 280)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=996494861]
 position = Vector2(347, 605)
@@ -18,5 +18,16 @@ scale = Vector2(11.165, 1)
 texture = ExtResource("2_g0iu2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=363791599]
+scale = Vector2(6.35, 6.35)
+shape = SubResource("RectangleShape2D_kjrve")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=545642206]
+position = Vector2(1259, 428)
+scale = Vector2(11.165, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1294560912]
+texture = ExtResource("2_g0iu2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1973968469]
 scale = Vector2(6.35, 6.35)
 shape = SubResource("RectangleShape2D_kjrve")
