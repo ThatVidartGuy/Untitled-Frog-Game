@@ -7,11 +7,24 @@ extends CharacterBody2D
 @export var mouth : Node2D
 @export var arm : Node2D
 
-func _ready() -> void:
-	add_to_group("player")
+@export_group("Tongue")
+const TONGUE = preload("uid://c2idyyxjuj575")
 
 func _process(delta: float) -> void:
-	setParts()
+		setParts()
+		
+		if Input.is_action_just_pressed("Click"):
+			shootTongue()
+
+func shootTongue():
+	var dir = get_global_mouse_position() - global_position
+	dir = dir.normalized()
+	
+	var tongue = TONGUE.instantiate()
+	get_tree().current_scene.add_child(tongue)
+	tongue.global_position = global_position
+	tongue.dir = dir
+	tongue.rotation = dir.angle()
 
 func _physics_process(delta: float) -> void:		
 	if !is_on_floor():

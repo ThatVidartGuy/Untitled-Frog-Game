@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://d0sqy46l4ym6m"]
+
+[ext_resource type="Script" uid="uid://bui0hy7i50gkn" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Texture2D" uid="uid://cisqa7u11n50p" path="res://player/Frog-Sheet.png" id="2_rkbax"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkbax"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1414156461 node_paths=PackedStringArray("eyes", "body", "legs", "mouth", "arm")]
+script = ExtResource("1_rkbax")
+eyes = NodePath("Sprite/Eyes")
+body = NodePath("Sprite/Body")
+legs = NodePath("Sprite/Legs")
+mouth = NodePath("Sprite/Mouth")
+arm = NodePath("Sprite/Arm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1139920601]
+visible = false
+scale = Vector2(2.99, 2.99)
+shape = SubResource("RectangleShape2D_rkbax")
+
+[node name="Sprite" type="Node2D" parent="." unique_id=2110757217]
+
+[node name="Legs" type="Sprite2D" parent="Sprite" unique_id=1887294811]
+top_level = true
+texture = ExtResource("2_rkbax")
+hframes = 3
+vframes = 5
+
+[node name="Body" type="Sprite2D" parent="Sprite" unique_id=410819588]
+top_level = true
+z_index = 1
+texture = ExtResource("2_rkbax")
+hframes = 3
+vframes = 5
+frame = 3
+
+[node name="Mouth" type="Sprite2D" parent="Sprite" unique_id=1720740143]
+top_level = true
+z_index = 2
+texture = ExtResource("2_rkbax")
+hframes = 3
+vframes = 5
+frame = 8
+
+[node name="Eyes" type="Sprite2D" parent="Sprite" unique_id=108785583]
+top_level = true
+z_index = 2
+texture = ExtResource("2_rkbax")
+hframes = 3
+vframes = 5
+frame = 9
+
+[node name="Arm" type="Sprite2D" parent="Sprite" unique_id=560207353]
+top_level = true
+z_index = 2
+position = Vector2(0, -6)
+texture = ExtResource("2_rkbax")
+hframes = 3
+vframes = 5
+frame = 12
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1728556757]
+target_position = Vector2(200, 0)
