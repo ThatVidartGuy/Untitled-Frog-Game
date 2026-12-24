@@ -7,8 +7,8 @@
 
 [node name="Node2D" type="Node2D" unique_id=914591536]
 
-[node name="CharacterBody2D" parent="." unique_id=161937071 instance=ExtResource("1_2ywwt")]
-position = Vector2(636, 280)
+[node name="Player" parent="." unique_id=161937071 instance=ExtResource("1_2ywwt")]
+position = Vector2(626, 201)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=52753307]
 position = Vector2(570, 320)
@@ -34,4 +34,28 @@ texture = ExtResource("2_g0iu2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1973968469]
 scale = Vector2(6.35, 6.35)
+shape = SubResource("RectangleShape2D_kjrve")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=601623875]
+position = Vector2(609, 445)
+rotation = -0.021846801
+scale = Vector2(1.3011311, 1.6407707)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3" unique_id=583892279]
+texture = ExtResource("2_g0iu2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1205622866]
+scale = Vector2(6.3499994, 6.35)
+shape = SubResource("RectangleShape2D_kjrve")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=713777154]
+position = Vector2(897, 119.99997)
+rotation = -0.021846801
+scale = Vector2(1.3011311, 1.6407707)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D4" unique_id=1951978829]
+texture = ExtResource("2_g0iu2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=2085598846]
+scale = Vector2(6.3499994, 6.35)
 shape = SubResource("RectangleShape2D_kjrve")
