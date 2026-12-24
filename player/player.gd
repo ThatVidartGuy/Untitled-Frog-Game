@@ -10,25 +10,43 @@ extends CharacterBody2D
 @export_group("Tongue")
 @export var tongue : Line2D
 @export var claw : Node2D
+@export var ray : RayCast2D
 
-var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
+var clickedPos : Vector2
+var posToGo : Vector2
+var dirClick : Vector2
+var clicked : bool
 
 func _physics_process(delta: float) -> void:		
 	move(delta)
 	
-	if Input.is_action_just_pressed("Click"):
-		var mousePos= get_local_mouse_position()
-		tongue.clear_points()
-		tongue.add_point(Vector2.ZERO)
-		tongue.add_point(mousePos)
-		
-		var dir = (get_global_mouse_position() - global_position).normalized()
-		claw.position = mousePos
-		claw.rotation = dir.angle()
+	tongue.position = mouth.position
 	
+	if position.distance_to(posToGo) > 80 and clicked:
+		position = lerp(position, posToGo, .1)
+	else:
+		ray.target_position = Vector2.ZERO
+		posToGo = Vector2.ZERO
+		clicked = false
+	
+	if Input.is_action_just_pressed("Click"):
+		clickedPos = get_global_mouse_position()
+		
+		clicked = true
+		var dir = clickedPos - position
+		dirClick = dir.normalized()
+	else:
+		if ray.is_colliding():
+			clickedPos = ray.get_collision_point()
+			posToGo = clickedPos
+	
+	if clicked: ray.target_position = to_local(clickedPos)
+	
+	move_and_slide()
+
 func move(delta: float):
 	if(!is_on_floor()):
-		velocity.y = gravity * delta
+		velocity = get_gravity() * delta
 	
 	eyes.position = lerp(eyes.position, position, 1)
 	body.position = lerp(body.position, position, .7)
@@ -42,5 +60,3 @@ func move(delta: float):
 	if velocity.x != 0: rot = velocity.normalized().x * 70
 	if velocity.y != 0: rot /= 2
 	arm.rotation_degrees = lerp(arm.rotation_degrees, rot, .2)
-	
-	move_and_slide()

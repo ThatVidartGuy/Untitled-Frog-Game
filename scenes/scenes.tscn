@@ -25,7 +25,7 @@ scale = Vector2(6.35, 6.35)
 shape = SubResource("RectangleShape2D_kjrve")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=545642206]
-position = Vector2(-44, 336.00003)
+position = Vector2(57.000004, 322)
 rotation = 1.5747571
 scale = Vector2(11.165, 1)
 
