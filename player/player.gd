@@ -18,12 +18,17 @@ var lastTongue : Node2D
 func _process(delta: float) -> void:
 		setParts()
 		
+		if lastTongue != null:
+			if(Input.is_action_just_pressed("RightClick") or Input.is_action_just_pressed("Click")):
+				lastTongue.goBack = true
+		
 		if Input.is_action_just_pressed("Click"):
 			shootTongue()
 
 func shootTongue():
-	if tonguesOut >= maxTongues: return
-	
+	if tonguesOut >= maxTongues:
+		return
+
 	tonguesOut += 1
 	var dir = get_global_mouse_position() - global_position
 	dir = dir.normalized()
@@ -36,17 +41,13 @@ func shootTongue():
 	tongue.rotation = dir.angle()
 
 func _physics_process(delta: float) -> void:		
-	if !is_on_floor():
+	if !is_on_floor() and (lastTongue == null or lastTongue.goBack):
 		velocity += get_gravity() * delta
 	
-	if lastTongue != null:
+	if lastTongue != null and !lastTongue.goBack:
 		var dir: Vector2 = lastTongue.point - global_position
 		dir = dir.normalized()
 		velocity += dir * hookSpeed * delta	
-		if(Input.is_action_just_pressed("RightClick")):
-				tonguesOut -= 1
-				lastTongue.queue_free()
-				lastTongue = null
 	elif is_on_floor():
 		velocity = Vector2.ZERO
 	

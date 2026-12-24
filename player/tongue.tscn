@@ -27,6 +27,7 @@ position = Vector2(3, 0)
 shape = SubResource("RectangleShape2D_ve6tm")
 
 [node name="Timer" type="Timer" parent="." unique_id=477642532]
+wait_time = 0.6
 
 [connection signal="body_entered" from="." to="." method="collision"]
 [connection signal="timeout" from="Timer" to="." method="destroy"]
