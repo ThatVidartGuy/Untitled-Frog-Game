@@ -20,14 +20,14 @@ func _physics_process(delta: float) -> void:
 		position += dir * speed * delta
 	
 	if goBack:
-		position = position.move_toward(player.position, speed * delta)
-		var dis = position.distance_to(player.position)
-		if(dis < 1):
+		position = position.move_toward(player.tongue_pos.global_position, speed * delta)
+		var dis = position.distance_to(player.tongue_pos.global_position)
+		if(dis < .1):
 			player.tonguesOut -= 1
 			player.lastTongue = null
 			queue_free()
 	
-	tongue.set_point_position(0, to_local(player.global_position))
+	tongue.set_point_position(0, to_local(player.tongue_pos.global_position))
 
 func collision(col: Node2D):
 	if stopped: return

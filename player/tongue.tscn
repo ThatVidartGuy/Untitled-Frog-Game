@@ -11,15 +11,16 @@ size = Vector2(26, 32)
 script = ExtResource("1_ve6tm")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=214078254]
-z_index = 4
+z_index = 5
 texture_repeat = 2
 points = PackedVector2Array(0, 0, 0, 0)
 width = 26.935
 texture = ExtResource("3_68w0h")
 texture_mode = 1
+end_cap_mode = 2
 
 [node name="Hook" type="Sprite2D" parent="." unique_id=180320539]
-z_index = 5
+z_index = 6
 texture = ExtResource("1_xydjp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=350326856]
