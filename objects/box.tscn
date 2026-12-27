@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dg76tm15bl4yj"]
+
+[ext_resource type="Texture2D" uid="uid://bgjn8ol0eww15" path="res://icon.svg" id="1_et42k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2holv"]
+
+[node name="Box" type="RigidBody2D" unique_id=476198021 groups=["Grabable"]]
+collision_layer = 3
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1070407512]
+texture = ExtResource("1_et42k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2120727145]
+scale = Vector2(6.3, 6.3)
+shape = SubResource("RectangleShape2D_2holv")
