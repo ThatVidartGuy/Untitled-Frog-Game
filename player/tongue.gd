@@ -6,15 +6,14 @@ var player : Node2D
 
 @onready var tongue: Line2D = $Line2D
 @onready var timer: Timer = $Timer
-@onready var hit_particle: CPUParticles2D = $HitParticle
+#@onready var hit_particle: CPUParticles2D = $HitParticle
+const HIT_PARTICLE = preload("uid://cnf7bx1fd86uh")
 
 var point : Vector2
 var localPoint : Vector2
 var stopped : bool = false
 var goBack : bool = false
 var objGrabbed : Node2D
-var objDeffaultGravity : float
-var bringSpeed : float = 1000
 
 func _ready() -> void:
 	activate(false)
@@ -28,8 +27,10 @@ func activate(state: bool):
 	
 	var processState
 	
-	if state: processState =  Node.PROCESS_MODE_INHERIT
-	else: processState = Node.PROCESS_MODE_DISABLED
+	if state:
+		processState =  Node.PROCESS_MODE_INHERIT	
+	else: 
+		processState = Node.PROCESS_MODE_DISABLED
 	
 	process_mode = processState
 	
@@ -42,7 +43,6 @@ func _physics_process(delta: float) -> void:
 	
 	if goBack:
 		if objGrabbed != null:
-			objGrabbed.gravity_scale = objDeffaultGravity
 			objGrabbed = null
 		
 		position = position.move_toward(player.tongue_pos.global_position, speed * delta * 1.4)
@@ -52,30 +52,36 @@ func _physics_process(delta: float) -> void:
 			player.tongueSticked = false
 			activate(false)
 	elif objGrabbed != null:
-		var dir : Vector2 = player.global_position - objGrabbed.global_position
-		dir = dir.normalized()
-		objGrabbed.linear_velocity += dir * (bringSpeed / objGrabbed.mass) * delta
-		position = objGrabbed.to_global(localPoint)
+		point= objGrabbed.to_global(localPoint)
+		position = point
 	
 	tongue.set_point_position(0, to_local(player.tongue_pos.global_position))
 
 func collision(col: Node2D):
 	if stopped: return
+	
+	var newParticle = HIT_PARTICLE.instantiate()
+	get_tree().current_scene.add_child(newParticle)
+	newParticle.global_position = global_position
+	newParticle.emitting = true
+	
 	stopped = true
-	hit_particle.emitting = true
+	
+	if col is TileMapLayer:
+		if col.is_in_group("Unstick"):
+			goBack = true
+			return
 	
 	if col.is_in_group("Grabable"):
 		objGrabbed = col
-		objDeffaultGravity = objGrabbed.gravity_scale
-		objGrabbed.gravity_scale = objDeffaultGravity / 3
 		localPoint = col.to_local(position)
 		
 		var dir : Vector2 = player.global_position - objGrabbed.global_position
 		dir = dir.normalized()
 		objGrabbed.linear_velocity -= dir * (500 / objGrabbed.mass)
-	else:
-		point = position
-		player.tongueSticked = true
+	
+	point = position
+	player.tongueSticked = true
 
 func destroy():
 	if stopped: return

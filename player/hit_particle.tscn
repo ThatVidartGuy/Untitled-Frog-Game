@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cnf7bx1fd86uh"]
+
+[ext_resource type="Script" uid="uid://d4dhht1noa1ld" path="res://player/hit_particle.gd" id="1_ninxd"]
+
+[sub_resource type="Curve" id="Curve_68w0h"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.255057, 0.0, 0, 0]
+point_count = 2
+
+[node name="HitParticle" type="CPUParticles2D" unique_id=1390035171]
+z_index = 6
+scale = Vector2(5, 5)
+emitting = false
+amount = 12
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 800)
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+scale_amount_min = 10.0
+scale_amount_max = 16.0
+scale_amount_curve = SubResource("Curve_68w0h")
+color = Color(0.6015625, 0.6015625, 0.6015625, 1)
+script = ExtResource("1_ninxd")

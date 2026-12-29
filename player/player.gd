@@ -10,6 +10,7 @@ extends CharacterBody2D
 @onready var tongue_pos: Node2D = $TonguePos
 @onready var sprites: Node2D = $Sprite
 var lastPos : Vector2
+var disLastPos : float
 
 @export_group("Tongue")
 @export var tongue : Node2D
@@ -21,6 +22,7 @@ var maxTongues : int = 1
 
 
 func _process(delta: float) -> void:
+		disLastPos = global_position.distance_to(lastPos)
 		setParts()
 		
 		if(is_on_wall()):
@@ -55,14 +57,23 @@ func shootTongue():
 	
 func _physics_process(delta: float) -> void:		
 	if !is_on_floor() and (!tongueSticked or tongue.goBack):
-		velocity += get_gravity() * delta
+		if not abs(velocity.y) >= 1000 and not disLastPos < .001:
+			velocity += get_gravity() * delta
+		
 	
 	if tongueSticked and !tongue.goBack:
 		var dir: Vector2 = tongue.point - global_position
 		dir = dir.normalized()
 		
 		lastPos = global_position
-		velocity += dir * hookSpeed * delta 
+		var canMove : bool = true
+		
+		if abs(velocity.x) >= 100 or abs(velocity.y) >= 100:
+			if disLastPos < .2:
+				canMove = false
+		
+		if canMove:
+			velocity += dir * hookSpeed * delta 
 		
 	elif is_on_floor():
 		velocity = lerp(velocity, Vector2.ZERO, .1)
@@ -86,13 +97,13 @@ func setEye():
 	dir = dir.normalized()
 	pupils.global_position = global_position + dir * 2
 func setSpriteSize():
-	var dis = global_position.distance_to(lastPos)
 	var vel = abs(velocity)
 	var y = abs(velocity.y) > 1
 	var x = abs(velocity.x) > 1
-	print(vel)
 	
-	if (x or y) and dis > 2:
+	print(velocity)
+	
+	if (x or y) and disLastPos > 2:
 		if(vel.x > vel.y):
 			var shouldScale =  1 + vel.x / 5000
 			sprites.scale.x = lerp(sprites.scale.x, shouldScale, .2)

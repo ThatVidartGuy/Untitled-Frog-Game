@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bhwvemgtgdp2d" path="res://player/Frog-Sheet.png" id="2_rkbax"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kjrve"]
-radius = 25.0
-height = 54.0
+radius = 27.0
+height = 58.0
 
 [sub_resource type="Curve" id="Curve_rkbax"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -66,6 +66,7 @@ position = Vector2(0, -8)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1139920601]
 z_index = 4
 position = Vector2(0, -1)
+rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_kjrve")
 
 [node name="SlideParticle" type="CPUParticles2D" parent="." unique_id=217562815]
