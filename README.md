@@ -5,5 +5,5 @@ Hi! This is a really cool game im doing about a frog going up a cave, with only 
 This was so fun to make since i tested so many new things! like layered sprites for the frog, that give a "depth" effect on movement
 The game was made in godot from scratch, with 0 tutorials and only spaggeti code. This is my second godot game!
 
-U can download the latest(an only for now) alpha on the game here!
+U can download the latest(an only for now) alpha of the game here!
 [PLAY AMAZING GAME!](https://github.com/ThatVidartGuy/Untitled-Frog-Game/releases/tag/Alpha)
