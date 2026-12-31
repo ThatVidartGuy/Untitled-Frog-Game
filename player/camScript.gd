@@ -11,7 +11,7 @@ var posOffsetPower = (.1 * Vector2(1, -0.5625))
 
 func _ready() -> void:
 	differenceHeight = ProjectSettings.get_setting("display/window/size/viewport_height")
-	differenceHeight *= .9
+	#differenceHeight *= .9
 	topPos = 0
 	bottomPos = differenceHeight
 	

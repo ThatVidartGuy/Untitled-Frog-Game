@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cr1m8hqixfro2"]
 
-[ext_resource type="Texture2D" uid="uid://bgjn8ol0eww15" path="res://icon.svg" id="1_0cyv0"]
+[ext_resource type="Texture2D" uid="uid://bokvdh8fut2k8" path="res://Sprites/Box.png" id="1_0cyv0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_et42k"]
 
@@ -9,7 +9,10 @@ collision_layer = 3
 collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1070407512]
+scale = Vector2(1.945, 1.945)
 texture = ExtResource("1_0cyv0")
+hframes = 2
+frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2120727145]
 scale = Vector2(6.3, 6.3)

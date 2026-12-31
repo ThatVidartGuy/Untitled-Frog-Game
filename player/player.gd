@@ -38,6 +38,8 @@ func _process(delta: float) -> void:
 		if hasTongue: mouth.frame = 6
 		else : mouth.frame =8
 		
+		
+		
 		if Input.is_action_just_pressed("Click"):
 			shootTongue()
 
@@ -57,8 +59,7 @@ func shootTongue():
 	
 func _physics_process(delta: float) -> void:		
 	if !is_on_floor() and (!tongueSticked or tongue.goBack):
-		if not abs(velocity.y) >= 1000 and not disLastPos < .001:
-			velocity += get_gravity() * delta
+		velocity += get_gravity() * delta
 		
 	
 	if tongueSticked and !tongue.goBack:
